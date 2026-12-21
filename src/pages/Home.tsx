@@ -8,17 +8,6 @@ import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
 import { baseSchemas, webPageSchema, breadcrumbSchema } from '../lib/seo';
 
-const clientLogos = [
-  'A2', 'Aliment', 'Baboo Ocean', 'Breathe Collections', 'Cactus',
-  'COCO Kitchen', 'Cozy Corner', 'Crave', 'Crust', 'Dream Cabana',
-  'Smoke Kitchen', 'Hakuna Matata', 'HASHI Japanese', 'Heimat Hugs',
-  'K Plus Food', 'Kabala Sunset', 'Kabalana Surf Hostel', 'Kisa',
-  'KOBA Lounge', 'Lamana', 'Ling', 'Malu', 'Mellow', 'Mermaids Kitchen',
-  'Roaming Retreat', 'Rollingpin', 'Shans Star', 'Tap Bar', 'Tapioca',
-  'The Bus Stop', 'The Cinnamon Trail', 'The Garlic', 'The Roost',
-  'Townhouse', 'Unsung', 'Zupiri',
-];
-
 const businessTypes = [
   { icon: UtensilsCrossed, label: 'Restaurants & Cafés' },
   { icon: Hotel, label: 'Hotels & Villas' },
@@ -610,86 +599,6 @@ export default function Home() {
               </div>
             </div>
           </Reveal>
-        </div>
-      </section>
-
-      {/* ===== Trusted by ===== */}
-      <section className="relative bg-white py-16">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="relative border-y border-navy-100 py-8 overflow-hidden">
-            <p className="mb-6 text-center text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">
-              Trusted by growing hospitality businesses
-            </p>
-            <div className="relative">
-              <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-white to-transparent" aria-hidden />
-              <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-white to-transparent" aria-hidden />
-              <div className="marquee w-max items-center gap-14 pr-14">
-                {[...clientLogos, ...clientLogos].map((name, i) => (
-                  <span key={`${name}-${i}`} className="flex shrink-0 items-center gap-2.5 text-base font-display font-semibold text-navy-300 whitespace-nowrap">
-                    <span className="h-2 w-2 rounded-full bg-navy-100" aria-hidden />
-                    {name}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== 28-Day onboarding ===== */}
-      <section className="relative bg-navy-50/40 py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
-            <div>
-              <Reveal>
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">Getting Started</span>
-              </Reveal>
-              <Reveal delay={1}>
-                <h2 className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-tightest text-navy-800 lg:text-5xl">
-                  A clear path to{' '}
-                  <span className="gradient-brand-text">getting started.</span>
-                </h2>
-                <div className="mt-4 h-0.5 w-10" style={{ background: 'linear-gradient(90deg,#FF5C1A,#FFCB01)' }} />
-              </Reveal>
-              <Reveal delay={2}>
-                <p className="mt-6 text-base leading-relaxed text-navy-500">
-                  A structured 28-day onboarding journey, designed around your business — not a disruption to it.
-                </p>
-              </Reveal>
-              <Reveal delay={3}>
-                <div className="mt-8 flex items-center gap-4 rounded-2xl border border-navy-100 bg-white px-6 py-5">
-                  <div className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-navy-200 text-center">
-                    <span className="font-display text-xl font-bold text-navy-800">28</span>
-                    <span className="text-[9px] font-bold uppercase tracking-widest text-navy-400">Days</span>
-                  </div>
-                  <div>
-                    <p className="font-semibold text-navy-800">The 28-Day Onboarding Roadmap</p>
-                    <p className="mt-0.5 text-sm text-navy-500">Structured. Smooth. Tailored to your business.</p>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-
-            <Reveal delay={2}>
-              <div className="grid grid-cols-2 gap-4">
-                {[
-                  { phase: 'Days 1–7', title: 'Listen & Map', desc: 'Understand your business, goals and current setup.', icon: Users, color: '#FF5C1A' },
-                  { phase: 'Days 8–17', title: 'Set Up & Absorb', desc: 'Get everything ready, connect your information and start absorbing your business data.', icon: Layers, color: '#FF8800' },
-                  { phase: 'Days 18–24', title: 'Run & Refine', desc: 'Operate smoothly, check results and fine-tune for your business.', icon: Zap, color: '#FFAA00' },
-                  { phase: 'Days 25–28', title: 'Own the Clarity', desc: 'Go forward with organised records, clearer insights and confidence.', icon: Sparkles, color: '#FFCB01' },
-                ].map((p) => (
-                  <div key={p.phase} className="rounded-2xl border border-navy-100 bg-white p-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-16px_rgba(21,22,42,0.15)]">
-                    <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl" style={{ background: p.color }}>
-                      <p.icon className="h-4 w-4 text-white" />
-                    </div>
-                    <p className="mt-3 text-xs font-bold uppercase tracking-[0.12em]" style={{ color: p.color }}>{p.phase}</p>
-                    <h3 className="mt-1 font-semibold text-navy-800">{p.title}</h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-navy-500">{p.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
-          </div>
         </div>
       </section>
 
